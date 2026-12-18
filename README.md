@@ -1,33 +1,94 @@
 # HostCostCheck
 
-Independent Bluehost pricing research, renewal-cost education and browser-based hosting calculators at https://hostcostcheck.online/.
+Independent, browser-based website and hosting cost comparison tools at **https://hostcostcheck.online/**.
 
-## Positioning
-HostCostCheck is an independent publisher, not Bluehost's official website and not affiliated with Bluehost except for any disclosed partner relationship. Content explains pricing and renewal terms; users should verify current offers and checkout totals directly with the provider.
+HostCostCheck is an independent publisher. It is not the official website of Bluehost, GoDaddy, Hostinger, SiteGround, Namecheap, Wix, Shopify or any other provider. Provider names are used for identification and comparison. Some outbound links may be affiliate links; see [Affiliate Disclosure](https://hostcostcheck.online/affiliate-disclosure.html).
 
-## Files
-- `index.html` — homepage and client-side cost calculator
-- `bluehost-pricing.html` — Bluehost pricing and plan-cost guide
-- `bluehost-renewal-cost.html` — renewal-cost explainer
-- `styles.css` — responsive visual system
-- `app.js` — client-side calculator and CSV export
-- `affiliate-disclosure.html`, `methodology.html`, `privacy.html` — trust pages
-- `robots.txt`, `sitemap.xml` — crawl directives and sitemap
+## Project structure
 
-## Preview
-Open `index.html` directly or run `python -m http.server 8080` from this folder.
+- `index.html` — Homepage and client-side cost calculator.
+- `styles.css` — Responsive visual system.
+- `app.js` — Calculator math, scenario presets, upgrade comparison, share URL and PDF export.
+- `brand.svg` — HostCostCheck identity asset.
+- `embed.html` — Standalone embeddable calculator.
+- Six calculator landing pages — GoDaddy, Hostinger vs Bluehost, SiteGround, website cost, ecommerce and bandwidth.
+- Six editorial guides — Website costs, renewal pricing, platform comparison, hosting tiers, migration and blog budgeting.
+- `generate-pages.js` — Zero-dependency Node.js generator for 58 niche website-cost pages and sitemap rebuilding.
+- Legal/trust pages — Affiliate disclosure, methodology, privacy policy, terms and contact.
+- Cloudflare files — `_headers`, `_redirects`, `robots.txt`, `sitemap.xml` and `llms.txt`.
 
-## Important launch checks
-1. Replace the generic partner homepage URL with the approved tracked affiliate URL only after confirming current Bluehost programme rules.
-2. Verify prices, plan features, renewal terms, taxes and region-specific conditions before publishing numeric price claims.
-3. Update privacy disclosures to match the actual hosting provider, server logs and analytics tools.
-4. Test the calculator, CSV export, mobile layout, canonical URLs, structured data and all internal links after deployment.
-5. Submit the sitemap in Google Search Console and Bing Webmaster Tools.
+## Run locally
 
-## Calculator model
-Intro charges = intro monthly rate × introductory months × website count.
-Renewal charges = renewal monthly rate × remaining months × website count.
-Other costs = (monthly extras × total months + one-time setup) × website count.
-Total = intro charges + renewal charges + other costs.
+Requires Node.js 18+; no npm packages are required.
 
-The calculator is client-side and does not retrieve live Bluehost prices or live exchange rates.
+```sh
+node generate-pages.js
+python -m http.server 8080
+```
+
+Open `http://localhost:8080/`. The generator creates missing niche pages in the project root and rebuilds `sitemap.xml` from the HTML files it finds. Review generated pages before publishing; do not deploy unreviewed thin or irrelevant pages.
+
+## Cloudflare Pages deployment
+
+1. Push the repository to GitHub and connect it to Cloudflare Pages.
+2. Set the production branch to `main`.
+3. Set the build command to `node generate-pages.js`.
+4. Set the build output directory to `.` (repository root).
+5. Select a current supported Node.js version for the build environment.
+6. Add `hostcostcheck.online` as a custom domain in Cloudflare Pages and complete the DNS instructions shown in the dashboard.
+7. Enable HTTPS and verify the apex domain and www redirect behavior you intend to use.
+8. After the first deployment, test all calculator interactions, PDFs, embed behavior, redirects, response headers and mobile layouts.
+
+The website is static at runtime and the calculator has no application server or database. The build step uses Node.js only to generate static HTML files. Cloudflare's free plan has published limits and terms; static hosting should not be described as unlimited bandwidth or guaranteed zero cost for every usage pattern. Check current Cloudflare plan limits and terms before relying on a cost assumption.
+
+## Affiliate compliance launch checklist
+
+1. Replace the `YOUR_AFFILIATE_ID` placeholders in `app.js` with the exact tracking URLs approved for your account and campaign.
+2. Confirm the tracking format, permitted sub-ID values, brand bidding restrictions, disclosure requirements, creative rules and any restrictions on coupon or incentive claims with the current Bluehost/Impact programme terms.
+3. Do not use affiliate tracking links until your account and campaign are approved. Current placeholders fall back to the general Bluehost homepage.
+4. Verify each plan's current promotional price, standard renewal, billing term, included domain, SSL, privacy, backup and migration features in the relevant country and checkout.
+5. Do not publish a savings claim unless both the standalone feature cost and the higher-tier price premium are verified for the same term and eligibility.
+6. Keep a clear disclosure near commercial recommendations and on each content page.
+
+## Calculator model and assumptions
+
+Let M be the selected comparison months and I the introductory months capped at M.
+
+- Intro charges = introductory monthly price × I.
+- Renewal charges = standard renewal monthly price × (M − I).
+- User-entered recurring extras = annual extras × (M ÷ 12).
+- Selected illustrative add-ons: privacy $15/year; backups $35/year; additional sites $60 per additional site/year. These are assumptions, not provider quotes.
+- Setup cost = one-time setup amount.
+- Estimated total = intro charges + renewal charges + recurring extras + selected add-on assumptions + setup cost.
+- Baseline total = baseline monthly price × M + baseline annual extras × (M ÷ 12).
+- Difference versus baseline = baseline total − estimated total.
+
+The current website-count field is used for the illustrative multi-site add-on comparison. It does not automatically multiply the hosting base price; enter an appropriate plan quote for the actual site count. Currency conversion uses fixed illustrative factors, not live exchange rates. The calculator does not fetch live provider prices.
+
+## Search Console and Bing indexing
+
+### Google Search Console
+
+1. Verify the domain property using the DNS TXT record supplied by Google Search Console.
+2. Open the property after DNS verification.
+3. Submit `https://hostcostcheck.online/sitemap.xml` under **Sitemaps**.
+4. Use URL Inspection for the homepage and important landing pages; request indexing where available.
+5. Review Page Indexing, Core Web Vitals and enhancement reports. Indexing is controlled by Google and is not guaranteed.
+
+### Bing Webmaster Tools and IndexNow
+
+1. Import the verified Search Console property into Bing Webmaster Tools or verify the domain using its supplied DNS instructions.
+2. Submit `https://hostcostcheck.online/sitemap.xml`.
+3. For IndexNow, generate or obtain an API key from the official IndexNow documentation / Bing Webmaster Tools.
+4. Publish the key as a text file at the site root using the exact filename and key contents required by IndexNow (for example, `YOUR_KEY.txt`). Do not commit a private API credential; the IndexNow verification key is intended to be publicly retrievable.
+5. Configure your deployment workflow to send changed public URLs to the official IndexNow endpoint with the key and keyLocation. The repository does not currently send IndexNow notifications automatically.
+6. Confirm submission status in Bing Webmaster Tools. IndexNow is a notification mechanism, not a guarantee of crawling or ranking.
+
+## Quality and maintenance
+
+- Verify all internal links and canonical URLs after each content release.
+- Keep sitemap URLs aligned with deployed HTML files; the generator rebuilds it after generating niche pages.
+- Review provider terms and price examples periodically and update dated content.
+- Review privacy disclosures before adding analytics, ad pixels, consent tools or other third-party scripts.
+- Test keyboard navigation, screen-reader labels, mobile layouts, calculator boundaries and PDF export in real browsers.
+- Avoid mass-publishing generated pages without editorial review, unique usefulness and evidence. Thin programmatic pages can be ignored or harm search quality.
