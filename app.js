@@ -133,7 +133,7 @@
     const exportButton=$("exportBtn"); if(exportButton) exportButton.addEventListener("click",exportEstimate);
     const previewButton=$("previewBtn"); if(previewButton) previewButton.addEventListener("click",previewResults);
     const partner=$("partnerCta");
-    if(partner){partner.href=PARTNER_URL;partner.target="_blank";partner.rel="nofollow sponsored noopener noreferrer";}
+    if(partner){partner.href=PARTNER_URL;partner.target="_blank";partner.rel="nofollow noopener noreferrer";}
     write("year",new Date().getFullYear());
     if(currency) currency.value=state.currency;
     calculate();
