@@ -8,7 +8,7 @@ HostCostCheck is an independent publisher. It is not the official website of Blu
 
 - `index.html` — Homepage and client-side cost calculator.
 - `styles.css` — Responsive visual system.
-- `app.js` — Calculator math, scenario presets, upgrade comparison, share URL and PDF export.
+- `app.js` — Calculator math, scenario presets, upgrade comparison, share URL, PDF export and centralized Bluehost affiliate destination.
 - `brand.svg` — HostCostCheck identity asset.
 - `embed.html` — Standalone embeddable calculator.
 - Six calculator landing pages — GoDaddy, Hostinger vs Bluehost, SiteGround, website cost, ecommerce and bandwidth.
@@ -43,9 +43,9 @@ The website is static at runtime and the calculator has no application server or
 
 ## Affiliate compliance launch checklist
 
-1. Replace the `YOUR_AFFILIATE_ID` placeholders in `app.js` with the exact tracking URLs approved for your account and campaign.
+1. The current Bluehost affiliate destination is `https://bluehost.sjv.io/4aVgB0`, supplied by the site owner. Confirm that the campaign is active and that this exact link is approved for the site and its traffic sources.
 2. Confirm the tracking format, permitted sub-ID values, brand bidding restrictions, disclosure requirements, creative rules and any restrictions on coupon or incentive claims with the current Bluehost/Impact programme terms.
-3. Do not use affiliate tracking links until your account and campaign are approved. Current placeholders fall back to the general Bluehost homepage.
+3. Test the link in a clean browser session and confirm that the affiliate network records a click. Do not claim a sale or commission until the network reports a qualifying conversion.
 4. Verify each plan's current promotional price, standard renewal, billing term, included domain, SSL, privacy, backup and migration features in the relevant country and checkout.
 5. Do not publish a savings claim unless both the standalone feature cost and the higher-tier price premium are verified for the same term and eligibility.
 6. Keep a clear disclosure near commercial recommendations and on each content page.
@@ -92,3 +92,9 @@ The current website-count field is used for the illustrative multi-site add-on c
 - Review privacy disclosures before adding analytics, ad pixels, consent tools or other third-party scripts.
 - Test keyboard navigation, screen-reader labels, mobile layouts, calculator boundaries and PDF export in real browsers.
 - Avoid mass-publishing generated pages without editorial review, unique usefulness and evidence. Thin programmatic pages can be ignored or harm search quality.
+
+## Affiliate conversion and traffic expectations
+
+The Bluehost affiliate destination is centralized in `app.js` for the main calculator and is also used in the mini calculator and generated landing-page template. The homepage primary CTA and mobile CTA use the same destination. Affiliate links are marked `rel="nofollow sponsored noopener noreferrer"`; link placement is accompanied by a commission disclosure. Button styling is intentionally prominent but does not use deceptive urgency, false scarcity or guaranteed savings claims.
+
+No traffic or revenue volume is guaranteed. A goal such as one million organic visits per day requires sustained ranking visibility, a large portfolio of genuinely useful pages, strong links/brand demand, technical quality and ongoing measurement. Do not publish that as a promised result.
