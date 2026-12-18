@@ -1,0 +1,33 @@
+# HostCostCheck
+
+> HostCostCheck is an independent website and hosting cost comparison resource. It provides client-side calculators and educational guides about introductory hosting offers, renewal pricing, website ownership costs and hosting capacity.
+
+## Main resources
+- https://hostcostcheck.online/ — Website and three-year hosting renewal cost calculator.
+- https://hostcostcheck.online/website-cost-calculator.html — Website cost calculator.
+- https://hostcostcheck.online/godaddy-renewal-cost-calculator.html — GoDaddy renewal cost comparison tool.
+- https://hostcostcheck.online/hostinger-vs-bluehost-cost-calculator.html — Hostinger and Bluehost cost comparison.
+- https://hostcostcheck.online/siteground-renewal-alternative-calculator.html — SiteGround renewal alternative estimator.
+- https://hostcostcheck.online/ecommerce-website-cost-calculator.html — Ecommerce website cost estimator.
+- https://hostcostcheck.online/website-bandwidth-calculator.html — Website bandwidth estimate.
+- https://hostcostcheck.online/guide-website-cost-breakdown.html — Website ownership cost guide.
+- https://hostcostcheck.online/guide-hosting-renewal-traps.html — Introductory and renewal pricing guide.
+- https://hostcostcheck.online/guide-wordpress-vs-wix-shopify.html — Website platform comparison guide.
+- https://hostcostcheck.online/guide-choosing-right-hosting-tier.html — Hosting tier and add-on comparison.
+- https://hostcostcheck.online/guide-website-migration-checklist.html — Website migration checklist.
+- https://hostcostcheck.online/guide-start-profitable-blog-budget.html — Blog launch budgeting guide.
+
+## Editorial and commercial transparency
+- https://hostcostcheck.online/affiliate-disclosure.html — Affiliate and advertiser disclosure.
+- https://hostcostcheck.online/methodology.html — Calculator methodology and assumptions.
+- https://hostcostcheck.online/privacy-policy.html — Privacy policy.
+- https://hostcostcheck.online/terms-of-service.html — Terms of use.
+- https://hostcostcheck.online/contact.html — Contact and correction requests.
+
+## Accuracy notes
+- HostCostCheck is independent and is not the official website of Bluehost or any other hosting provider.
+- Calculator results are based on visitor-entered values and illustrative assumptions. They are not live provider quotes or guarantees.
+- Introductory prices, standard renewal prices, taxes, plan features, domain offers, privacy, backups, resource limits and eligibility vary by country, product and offer. Verify current provider terms at checkout.
+- Currency display in the main calculator uses fixed illustrative conversion factors, not a live foreign-exchange feed.
+- Some pages contain affiliate links. Review the affiliate disclosure before interpreting commercial recommendations.
+- The static calculator processes its inputs in the visitor's browser. It does not provide account, billing or hosting-provider support.
