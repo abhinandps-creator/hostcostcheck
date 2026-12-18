@@ -1,49 +1,33 @@
 # HostCostCheck
 
-A lightweight, framework-free static web app for comparing website hosting costs. Designed for `https://hostcostcheck.online/`.
+Independent Bluehost pricing research, renewal-cost education and browser-based hosting calculators at https://hostcostcheck.online/.
+
+## Positioning
+HostCostCheck is an independent publisher, not Bluehost's official website and not affiliated with Bluehost except for any disclosed partner relationship. Content explains pricing and renewal terms; users should verify current offers and checkout totals directly with the provider.
 
 ## Files
-
-- `index.html` — responsive landing page and interactive calculator
-- `styles.css` — design system and responsive styles
-- `app.js` — all client-side calculator logic and centralized partner URL configuration
-- `brand.svg`, `favicon.svg` — original inline SVG identity assets
-- `affiliate-disclosure.html`, `methodology.html`, `privacy.html` — supporting disclosure and trust pages
+- `index.html` — homepage and client-side cost calculator
+- `bluehost-pricing.html` — Bluehost pricing and plan-cost guide
+- `bluehost-renewal-cost.html` — renewal-cost explainer
+- `styles.css` — responsive visual system
+- `app.js` — client-side calculator and CSV export
+- `affiliate-disclosure.html`, `methodology.html`, `privacy.html` — trust pages
 - `robots.txt`, `sitemap.xml` — crawl directives and sitemap
 
-## Local preview
+## Preview
+Open `index.html` directly or run `python -m http.server 8080` from this folder.
 
-Open `index.html` directly or serve the folder with any static HTTP server, for example:
+## Important launch checks
+1. Replace the generic partner homepage URL with the approved tracked affiliate URL only after confirming current Bluehost programme rules.
+2. Verify prices, plan features, renewal terms, taxes and region-specific conditions before publishing numeric price claims.
+3. Update privacy disclosures to match the actual hosting provider, server logs and analytics tools.
+4. Test the calculator, CSV export, mobile layout, canonical URLs, structured data and all internal links after deployment.
+5. Submit the sitemap in Google Search Console and Bing Webmaster Tools.
 
-```bash
-python -m http.server 8080
-```
+## Calculator model
+Intro charges = intro monthly rate × introductory months × website count.
+Renewal charges = renewal monthly rate × remaining months × website count.
+Other costs = (monthly extras × total months + one-time setup) × website count.
+Total = intro charges + renewal charges + other costs.
 
-Then visit `http://localhost:8080`.
-
-## Deploy
-
-Upload the folder to any static host (GitHub Pages, Cloudflare Pages, Netlify, or equivalent). No build step or server runtime is required. Configure `hostcostcheck.online` and HTTPS in your hosting/DNS provider, then verify all canonical URLs and sitemap URLs.
-
-## Before launch checklist
-
-1. Replace `YOUR_AFFILIATE_ID` in `app.js` with the approved affiliate ID. The current partner CTAs are placeholders and must not be treated as live tracked links.
-2. Confirm your partner programme permits the intended landing page, CTA language, tracking sub-IDs and trademark usage. All affiliate links are configured with `rel="nofollow sponsored noopener noreferrer"` and `target="_blank"`.
-3. Verify provider promotional pricing, standard renewal pricing, billing terms, taxes and other exclusions. Prices are intentionally user-entered; this app is not a live provider price feed.
-4. Update contact details and privacy text to reflect the actual operator, hosting infrastructure, server logs, analytics and any consent technology you add.
-5. Update the illustrative currency conversion rates in `app.js` or remove conversion if you cannot maintain them. They are fixed estimates, not live FX data.
-6. Test keyboard navigation, mobile breakpoints, calculator outputs, CSV export, metadata, canonical URLs and sitemap after deployment.
-
-## Performance notes
-
-No remote fonts, images, icon packages, JavaScript libraries, APIs or server-side services are required. SVG visuals are authored locally. The `defer` script avoids blocking HTML parsing. A perfect Lighthouse score cannot be guaranteed: results depend on hosting, caching, compression, HTTP headers, content and audit environment.
-
-## Calculation model
-
-Intro charges = intro monthly rate × introductory months (capped at term) × website count.
-
-Renewal charges = standard monthly rate × remaining term months × website count.
-
-Other costs = (monthly add-ons × total term months + one-time setup fee) × website count.
-
-Total = intro charges + renewal charges + other costs. Monthly average = total ÷ term months.
+The calculator is client-side and does not retrieve live Bluehost prices or live exchange rates.
