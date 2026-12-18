@@ -21,7 +21,8 @@ const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$
 function pageFor([slug,label,needs,filename]) {
   const title = `${label} Website Cost Calculator: Hosting & 3-Year Budget | HostCostCheck`;
   const description = `Estimate a ${label.toLowerCase()} website budget over three years. Model hosting, renewals, domain, add-ons and ${needs}.`;
-  const outputFile = filename || `${slug}-website-cost-calculator.html`;\n  const url = `${BASE}/${outputFile}`;
+  const outputFile = filename || `${slug}-website-cost-calculator.html`;
+  const url = `${BASE}/${outputFile}`;
   const faqs = [
     [`How much does a ${label.toLowerCase()} website cost?`, `Costs depend on design scope, hosting, domain, content, integrations and ongoing maintenance. Enter current quotes and project costs into the calculator rather than relying on a generic price.`],
     [`What hosting features should a ${label.toLowerCase()} website compare?`, `Compare renewal pricing, performance resources, backups, SSL, support, migration, uptime commitments and the tools needed for ${needs}.`],
