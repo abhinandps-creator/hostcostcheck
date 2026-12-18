@@ -29,3 +29,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){
   .calc-tab,.feature-card,.partner-card,.art-card,#introBar,#renewalBar{transition:none!important}
 }
+
+.live-baseline{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.live-savings{color:var(--green)}
+.live-savings b{font-size:15px;font-weight:800}
+.savings-caption{margin:4px 0 0;color:var(--muted);font-size:11px}
+#totalCost,#introTotal,#renewalTotal,#extrasTotal,#monthlyAvg,#baselineValue,#savingsValue{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){#totalCost{transition:opacity .15s ease}}
