@@ -13,7 +13,7 @@ HostCostCheck is an independent publisher. It is not the official website of Blu
 - `embed.html` — Standalone embeddable calculator.
 - Six calculator landing pages — GoDaddy, Hostinger vs Bluehost, SiteGround, website cost, ecommerce and bandwidth.
 - Six editorial guides — Website costs, renewal pricing, platform comparison, hosting tiers, migration and blog budgeting.
-- `generate-pages.js` — Zero-dependency Node.js generator for 63 niche and traffic-tier website-cost pages and sitemap rebuilding.
+- `generate-pages.js` — Zero-dependency Node.js generator that rewrites 63 niche and traffic-tier pages with use-case-specific workflows, cost drivers, operational safeguards and success measures, then rebuilds the sitemap.
 - Legal/trust pages — Affiliate disclosure, methodology, privacy policy, terms and contact.
 - Cloudflare files — `_headers`, `_redirects`, `robots.txt`, `sitemap.xml` and `llms.txt`.
 
@@ -26,7 +26,7 @@ node generate-pages.js
 python -m http.server 8080
 ```
 
-Open `http://localhost:8080/`. The generator creates missing niche pages in the project root and rebuilds `sitemap.xml` from the HTML files it finds. Review generated pages before publishing; do not deploy unreviewed thin or irrelevant pages.
+Open `http://localhost:8080/`. The generator rewrites all 63 niche and traffic-tier pages on every build and rebuilds `sitemap.xml` from eligible HTML files (excluding the embed tool). This prevents stale copies of the old generic template from surviving a deployment. Review local relevance, legal/privacy claims and any time-sensitive facts before indexing; generated planning guidance is not a substitute for expert review.
 
 ## Cloudflare Pages deployment
 
@@ -91,7 +91,7 @@ The current website-count field is used for the illustrative multi-site add-on c
 - Review provider terms and price examples periodically and update dated content.
 - Review privacy disclosures before adding analytics, ad pixels, consent tools or other third-party scripts.
 - Test keyboard navigation, screen-reader labels, mobile layouts, calculator boundaries and PDF export in real browsers.
-- Avoid mass-publishing generated pages without editorial review, unique usefulness and evidence. Thin programmatic pages can be ignored or harm search quality.
+- Generated niche pages now include tailored workflows, cost drivers, operational risks and success measures. They still require a human review for local relevance, accuracy, supporting sources and genuine usefulness. Do not add unsupported prices, fake testing claims or generic doorway pages; temporarily remove or noindex any page that cannot be made materially useful.
 
 ## Affiliate conversion and traffic expectations
 
