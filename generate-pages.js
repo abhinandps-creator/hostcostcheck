@@ -3,7 +3,7 @@
 /*
  * HostCostCheck niche-page generator
  * Zero third-party dependencies. Run: node generate-pages.js
- * Generates 55 niche cost-estimate pages and rebuilds sitemap.xml from local HTML files.
+ * Generates 63 niche and traffic-tier cost-estimate pages and rebuilds sitemap.xml from local HTML files.
  * Review generated pages for usefulness and factual accuracy before publishing.
  */
 const fs = require("node:fs");
