@@ -3,8 +3,8 @@
 /*
  * HostCostCheck niche-page generator
  * Zero third-party dependencies. Run: node generate-pages.js
- * Generates 63 niche and traffic-tier cost-estimate pages and rebuilds sitemap.xml from local HTML files.
- * Review generated pages for usefulness and factual accuracy before publishing.
+ * Generates 63 niche and traffic-tier pages with use-case-specific workflows, cost drivers, risks and success measures; rebuilds sitemap.xml.
+ * Generated pages are planning frameworks, not live pricing or legal advice. Review local relevance and source evidence before indexing.
  */
 const fs = require("node:fs");
 const path = require("node:path");
@@ -18,14 +18,31 @@ const DATA = [["dental","Dental","appointment bookings, local search visibility,
 ["hosting-cost-for-1m-visitors","Hosting for 1 Million Monthly Visitors","traffic distribution, caching, scaling, observability and infrastructure budgeting","hosting-cost-for-1m-visitors.html"]];
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function profileFor(slug,label,needs) {
+  const rules = [
+    [/medical|veterinary|dental|clinic|school|tutoring/, ["secure intake, accessibility, consent, appointment workflows and approved record systems","Never collect sensitive patient, student or child records through an ordinary public form. Use an appropriate secure system and obtain specialist compliance review.","appointment requests, completed enquiries and successful user tasks"]],
+    [/law-firm|accountant|consultant/, ["credentials, specialist service pages, secure enquiries, scheduling and client onboarding","Protect confidential client information; substantiate credentials, case studies and professional claims.","qualified consultations and proposal requests"]],
+    [/restaurant|salon|fitness|yoga|trainer|pet-grooming|auto-repair/, ["current service menus, availability, booking integrations, location details and mobile-first contact","Keep prices, opening hours, booking availability and cancellation terms accurate; do not imply live availability without a connected system.","completed bookings, calls and repeat-customer enquiries"]],
+    [/ecommerce|dropshipping|subscription|marketplace|digital-products|membership|nonprofit-donations/, ["catalogue or offer pages, checkout, account workflows, payment integration and customer support","State payment, renewal, refund, cancellation and delivery terms clearly; use specialist payment and account systems.","completed transactions, failed payments, refunds and repeat purchases"]],
+    [/blog|podcast|music|photography|artist|fashion|travel|food|news/, ["editorial workflow, media delivery, rights management, publishing quality and audience engagement","Use original or licensed media, disclose commercial relationships, date time-sensitive claims and maintain a correction/update process.","engaged readers, returning visitors, subscriptions and qualified outbound clicks"]],
+    [/real-estate|property|car-dealer|directory|job-board/, ["searchable listings, frequently updated records, lead routing, filters and trustworthy data","Keep listings current, verify submissions and protect applicant, tenant, buyer or seller data.","qualified enquiries, valid submissions and stale-listing rate"]],
+    [/saas|docs|community|forum/, ["versioned content, search, authentication, moderation, documentation and integration workflows","Separate public marketing content from application workloads and protect accounts, user-generated content and private data.","task success, search failures, active users and support load"]],
+    [/plumber|electrician|roofing|landscaping|cleaning|construction|interior|architecture|wedding|event/, ["service-area information, authentic project evidence, quote requests and lead qualification","Verify licences, safety claims, project permissions, service areas and quote scope; avoid thin duplicate location pages.","qualified quote requests, calls and project enquiries"]]
+  ];
+  const match = rules.find(([re]) => re.test(slug));
+  const category = match ? match[1] : ["the visitor and staff workflows, content, integrations and operational responsibilities unique to this project","Measure actual usage and verify privacy, licensing, service and provider-plan claims before launch.","the primary user task, qualified enquiries and site performance"];
+  return [needs, category[0], category[1], category[2]];
+}
 function pageFor([slug,label,needs,filename]) {
+  const profile = profileFor(slug,label,needs);
   const title = `${label} Website Cost Calculator: Hosting & 3-Year Budget | HostCostCheck`;
   const description = `Estimate a ${label.toLowerCase()} website budget over three years. Model hosting, renewals, domain, add-ons and ${needs}.`;
   const outputFile = filename || `${slug}-website-cost-calculator.html`;
   const url = `${BASE}/${outputFile}`;
   const faqs = [
-    [`How much does a ${label.toLowerCase()} website cost?`, `Costs depend on design scope, hosting, domain, content, integrations and ongoing maintenance. Enter current quotes and project costs into the calculator rather than relying on a generic price.`],
-    [`What hosting features should a ${label.toLowerCase()} website compare?`, `Compare renewal pricing, performance resources, backups, SSL, support, migration, uptime commitments and the tools needed for ${needs}.`],
+    [`What features does a ${label.toLowerCase()} website need?`, `Start with ${profile[0]}. Match the platform and hosting to the tasks visitors and staff must complete.`],
+    [`Which costs and risks are easy to overlook?`, `Budget for ${profile[1]}. ${profile[2]}`],
+    [`How should I measure whether the site is working?`, `Track ${profile[3]}. Do not judge success from visitor count alone.`],
     [`Does HostCostCheck show live provider prices?`, `No. HostCostCheck is a client-side estimator. Sample inputs are illustrative; verify current prices and plan inclusions directly with each provider.`]
   ];
   const schema = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":faqs.map(([q,a])=>({"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}}))};
@@ -40,11 +57,11 @@ function pageFor([slug,label,needs,filename]) {
 <main><div class="wrap" style="padding-top:18px"><aside class="disclosure"><strong>Advertiser disclosure:</strong> HostCostCheck is independent and may earn a commission from qualifying partner purchases, at no extra cost to you. Compensation does not determine calculator results. <a href="/affiliate-disclosure.html">Full disclosure</a>.</aside></div>
 <article class="wrap" style="max-width:900px;padding:42px 0"><div class="eyebrow">NICHE WEBSITE COST PLANNING</div><h1>${esc(label)} Website Cost Calculator</h1>
 <p class="hero-copy">Plan a realistic website budget for a ${esc(label.toLowerCase())} business. Estimate the full cost of hosting, renewals, domain, add-ons and the services needed for ${esc(needs)}.</p>
-<section class="info-section"><h2>What should your website budget include?</h2><p>A ${esc(label.toLowerCase())} website can need ${esc(needs)}. Costs vary with the number of pages, media, integrations, traffic, security needs and who maintains the site. Separate one-time build and migration expenses from recurring platform, hosting and software costs.</p>
+<section class="info-section"><h2>Requirements for this website type</h2><p>Start with the actual work this site must support: ${esc(profile[0])}. Define the main visitor task, the staff workflow, the systems the site must connect to and the busiest expected period before selecting hosting.</p><h3>Cost drivers to budget</h3><p>Allow for ${esc(profile[1])}. Separate one-time design, content and migration charges from recurring subscriptions and usage-based fees.</p><h3>Operational and trust checks</h3><p>${esc(profile[2])}</p><h3>Useful success measures</h3><p>Track ${esc(profile[3])}. Review business outcomes alongside uptime, page speed, form delivery and backup restoration.</p></section><section class="info-section"><h2>What should your website budget include?</h2><p>A ${esc(label.toLowerCase())} website can need ${esc(needs)}. Costs vary with the number of pages, media, integrations, traffic, security needs and who maintains the site. Separate one-time build and migration expenses from recurring platform, hosting and software costs.</p>
 <ul><li>Domain registration and renewal, including any first-year promotion.</li><li>Hosting or website-builder subscription and its standard renewal rate.</li><li>SSL, backups, security, email and support requirements.</li><li>Design, content, integrations, maintenance and migration.</li><li>Taxes, payment fees and paid extensions where applicable.</li></ul></section>
 <section class="info-section"><h2>Compare introductory and renewal costs</h2><p>Record the promotional price, the number of months it applies, the standard renewal rate and the upfront billing term. Add recurring features and one-time setup separately. Do not compare a one-year promotion from one provider with a three-year prepaid term from another without adjusting the time horizon.</p>
 <div class="table-scroll"><table><thead><tr><th>Cost category</th><th>Questions to verify</th></tr></thead><tbody><tr><td>Hosting</td><td>What is the introductory term, renewal rate, resource allocation and site limit?</td></tr><tr><td>Domain and SSL</td><td>Is the domain offer conditional? What are renewal and certificate terms?</td></tr><tr><td>Backups and security</td><td>Are backups included, how often are they made, and how long are they retained?</td></tr><tr><td>Operations</td><td>What will content, updates, maintenance and support cost over time?</td></tr></tbody></table></div></section>
-<section class="choice-card"><div><span class="choice-label">FREE CLIENT-SIDE TOOL</span><h2>Calculate your 3-year website cost</h2><p>Enter your own verified quotes. Sample inputs are not live provider offers.</p></div><div><a class="btn btn-secondary" href="/#calculator">Open HostCostCheck →</a> <a class="affiliate-cta" href="https://bluehost.sjv.io/4aVgB0" target="_blank" rel="nofollow sponsored noopener noreferrer">Check Bluehost Plans &amp; Pricing →</a><p class="tiny muted">We may earn a commission from qualifying purchases through this link, at no extra cost to you. Verify current pricing and terms.</p></div></section>
+<section class="choice-card"><div><span class="choice-label">FREE CLIENT-SIDE TOOL</span><h2>Calculate your 3-year website cost</h2><p>Enter your own verified quotes. Sample inputs are not live provider offers.</p></div><div><a class="btn btn-secondary" href="/#calculator">Open HostCostCheck →</a> <a class="btn btn-secondary" href="/#calculator">Compare your verified hosting quotes →</a><p class="tiny muted">This page does not claim one provider is best for every business. Compare your own quotes, required features and renewal terms.</p></div></section>
 <section class="info-section"><h2>Frequently asked questions</h2>${faqHtml}</section><p><a href="/methodology.html">Calculation methodology</a> · <a href="/affiliate-disclosure.html">Affiliate disclosure</a></p></article></main>
 <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/"><img src="/brand.svg" width="30" height="30" alt=""><span>HostCostCheck</span></a><div><a href="/affiliate-disclosure.html">Disclosure</a><a href="/privacy-policy.html">Privacy</a><a href="/terms-of-service.html">Terms</a><a href="/contact.html">Contact</a></div><small>Independent publisher. Verify current provider terms and prices before purchase.</small></div></footer></body></html>`;
 }
@@ -58,7 +75,7 @@ let written=0;
 for (const item of DATA) {
   const file = item[3] || `${slugify(item[0])}-website-cost-calculator.html`;
   const full = path.join(ROOT,file);
-  if (!fs.existsSync(full)) { fs.writeFileSync(full,pageFor(item),"utf8"); written++; }
+  { fs.writeFileSync(full,pageFor(item),"utf8"); written++; }
 }
 rebuildSitemap();
 console.log(`HostCostCheck: generated ${written} niche pages from ${DATA.length} dataset entries; sitemap.xml rebuilt.`);
