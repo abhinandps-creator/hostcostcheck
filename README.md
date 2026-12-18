@@ -14,7 +14,7 @@ HostCostCheck is an independent publisher. It is not the official website of Blu
 - Six calculator landing pages — GoDaddy, Hostinger vs Bluehost, SiteGround, website cost, ecommerce and bandwidth.
 - Six editorial guides — Website costs, renewal pricing, platform comparison, hosting tiers, migration and blog budgeting.
 - `generate-pages.js` — Zero-dependency Node.js generator that rewrites 63 niche and traffic-tier pages with use-case-specific workflows, cost drivers, operational safeguards and success measures, then rebuilds the sitemap.
-- Legal/trust pages — Affiliate disclosure, methodology, privacy policy, terms and contact.
+- Legal/trust pages — Affiliate disclosure, editorial policy, methodology, privacy policy, terms and contact.
 - Cloudflare files — `_headers`, `_redirects`, `robots.txt`, `sitemap.xml` and `llms.txt`.
 
 ## Run locally
