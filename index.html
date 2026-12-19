@@ -13,10 +13,30 @@
 <script defer src="/app.js"></script>
 </head>
 <body>
-<header class="site-header"><a class="brand" href="/" aria-label="HostCostCheck home"><img src="/brand.svg" width="38" height="38" alt=""><span>HostCostCheck</span></a><nav><a href="#calculator">Calculator</a><a href="#compare">Compare hosting</a><a href="#guides">Guides</a><a href="/methodology.html">Methodology</a><a href="/editorial-policy.html">Editorial policy</a><a href="/affiliate-disclosure.html">Disclosure</a></nav></header>
+<header class="site-header">
+<a class="brand" href="/" aria-label="HostCostCheck home"><img src="/brand.svg" width="38" height="38" alt=""><span>HostCostCheck</span></a>
+<button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-expanded="false" aria-controls="primaryNavigation" aria-label="Open navigation"><span></span><span></span><span></span></button>
+<nav id="primaryNavigation" aria-label="Main navigation"><a href="#calculator">Calculator</a><a href="#compare">Compare hosting</a><a href="#guides">Guides</a><a href="/methodology.html">Methodology</a></nav>
+<a class="header-cta" href="#calculator">Model your costs <span aria-hidden="true">↘</span></a>
+</header>
 <main>
 <section class="disclosure wrap" aria-label="Advertiser disclosure"><strong>Advertiser disclosure:</strong> HostCostCheck is an independent comparison resource. We may earn a commission when you follow certain partner links and make a purchase, at no extra cost to you. This does not determine the calculator's math or guarantee a recommendation. <a href="/affiliate-disclosure.html">How affiliate links work</a>.</section>
-<section class="hero wrap"><div class="eyebrow">INDEPENDENT WEBSITE COST RESEARCH</div><h1>Website &amp; 3-Year Hosting Renewal Cost Calculator</h1><p class="hero-copy">See beyond the introductory offer. Compare promotional pricing, standard renewals, add-ons and the real three-year cost of running your website.</p><div class="hero-points"><span>✓ Transparent assumptions</span><span>✓ Multi-provider comparisons</span><span>✓ Private, client-side calculations</span></div></section>
+<section class="hero wrap">
+<div class="hero-copy-block">
+<div class="eyebrow"><span class="eyebrow-dot"></span> INDEPENDENT WEBSITE COST RESEARCH</div>
+<h1>Know what hosting <em>really costs.</em></h1>
+<p class="hero-copy">Promotional pricing is only the beginning. Model renewals, add-ons and upgrades side by side to see the real cost of running your website over time.</p>
+<div class="hero-actions"><a class="hero-primary" href="#calculator">Build your cost estimate <span aria-hidden="true">→</span></a><a class="hero-secondary" href="#provider-matrix">Compare hosting options ↗</a></div>
+<div class="hero-points"><span>Transparent assumptions</span><span>Multi-provider comparisons</span><span>Private, in-browser math</span></div>
+</div>
+<div class="hero-visual" aria-label="Illustration of a hosting cost estimate">
+<div class="hero-visual__top"><span><i></i> COST SNAPSHOT</span><span>36 MONTHS</span></div>
+<div class="hero-visual__amount"><small>YOUR TOTAL OWNERSHIP COST</small><strong>$428<span>.64</span></strong><em>Illustrative example · not a live quote</em></div>
+<div class="hero-visual__bars"><div><span>Intro offer</span><b><i style="width:34%"></i></b><strong>12 mo</strong></div><div><span>Renewals</span><b><i style="width:77%"></i></b><strong>24 mo</strong></div><div><span>Add-ons</span><b><i style="width:23%"></i></b><strong>Annual</strong></div></div>
+<div class="hero-visual__note"><span>↗</span><div><strong>Look beyond month one.</strong><small>Compare the full term before you choose.</small></div></div>
+<div class="hero-visual__foot"><span>YOUR INPUTS</span><span>YOUR ASSUMPTIONS</span><span>YOUR DECISION</span></div>
+</div>
+</section>
 
 <section id="calculator" class="calculator-section wrap">
 <div class="section-heading"><div><div class="eyebrow">YOUR COST MODEL</div><h2>Build your 3-year hosting estimate</h2><p>Change any input to update totals, comparisons and the chart instantly.</p></div><label class="currency-label">Display currency<select id="currency"><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option><option value="INR">INR ₹</option><option value="CAD">CAD $</option><option value="AUD">AUD $</option></select></label></div>
@@ -52,4 +72,15 @@
 <div class="mobile-savings" id="mobileSavings"><span><small>3-year difference</small><b id="mobileSavingsValue">$0</b></span><a id="mobileCta" href="https://bluehost.sjv.io/4aVgB0" target="_blank" rel="nofollow sponsored noopener noreferrer">Check Bluehost Plans →</a></div>
 <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="/"><img src="/brand.svg" width="32" height="32" alt=""><span>HostCostCheck</span></a><div><a href="/editorial-policy.html">Editorial policy</a><a href="/affiliate-disclosure.html">Affiliate disclosure</a><a href="/methodology.html">Methodology</a><a href="/privacy-policy.html">Privacy</a><a href="/terms-of-service.html">Terms</a><a href="/contact.html">Contact</a></div><small>Independent publisher. Not affiliated with Bluehost or other hosting providers.</small></div></footer>
 <dialog id="embedModal" class="modal"><form method="dialog"><button class="modal-close" aria-label="Close">×</button><h2>Embed HostCostCheck</h2><p>Copy this iframe snippet to embed the calculator. Keep the attribution link visible.</p><textarea id="embedSnippet" readonly rows="4"></textarea><button type="button" class="btn btn-primary" id="copyEmbed">Copy embed code</button></form></dialog>
+<script>
+const navToggle=document.getElementById('mobileNavToggle');
+const primaryNavigation=document.getElementById('primaryNavigation');
+if(navToggle&&primaryNavigation){
+ const closeNavigation=()=>{navToggle.setAttribute('aria-expanded','false');primaryNavigation.classList.remove('is-open');};
+ navToggle.addEventListener('click',()=>{const open=navToggle.getAttribute('aria-expanded')!=='true';navToggle.setAttribute('aria-expanded',String(open));primaryNavigation.classList.toggle('is-open',open);});
+ primaryNavigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeNavigation));
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeNavigation();});
+ window.addEventListener('resize',()=>{if(window.innerWidth>760)closeNavigation();});
+}
+</script>
 </body></html>
